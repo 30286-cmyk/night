@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>body{font-family:"IBM Plex Sans Thai",sans-serif}</style><title>ผลงาน | Student Portfolio</title></head>
+<body data-page="projects.html" class="bg-sky-50 text-slate-800">
+<div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 pt-12">
+  <h1 class="text-3xl font-bold">ผลงานและโครงงาน</h1>
+  <div id="filters" class="mt-6 flex flex-wrap gap-2">
+    <button data-f="all" class="f rounded-full px-5 py-2 text-sm font-medium">ทั้งหมด</button>
+    <button data-f="academic" class="f rounded-full px-5 py-2 text-sm font-medium">วิชาการ</button>
+    <button data-f="activity" class="f rounded-full px-5 py-2 text-sm font-medium">กิจกรรม/สร้างสรรค์</button>
+  </div>
+  <div id="grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+</main>
+
+<!-- Modal รายละเอียดผลงาน -->
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+    <button id="mClose" class="absolute top-3 right-4 z-10 rounded-full bg-white/90 w-9 h-9 text-2xl leading-none" aria-label="ปิด">&times;</button>
+    <!-- รูปขนาดใหญ่ใน Modal จะดึงมาจากรูปปกของแต่ละผลงานด้านล่างโดยอัตโนมัติ (แก้ที่ตัวแปร projects) -->
+    <img id="mImg" src="" alt="" class="aspect-video w-full object-cover rounded-t-2xl">
+    <div class="p-6">
+      <span id="mTag" class="text-xs rounded-full bg-sky-100 text-sky-700 px-3 py-1"></span>
+      <h2 id="mTitle" class="mt-3 text-2xl font-bold"></h2>
+      <p id="mDesc" class="mt-3 leading-7 text-slate-700"></p>
+      <ul id="mPoints" class="mt-4 list-disc pl-5 space-y-1 text-slate-700"></ul>
+    </div>
+  </div>
+</div>
+<div id="footer"></div>
+<script src="js/main.js"></script>
+<script>
+const P = "https://images.unsplash.com/photo-", Q = "?auto=format&fit=crop&q=80&w=";
+// แก้รูปปกของแต่ละชิ้นที่ฟิลด์ img (เช่น เปลี่ยนเป็น "images/project-1.jpg")
+const projects = [
+ { cat:"academic", tag:"วิชาการ", title:"น้ำยาล้างจานจากเปลือกส้ม",
+   // เปลี่ยนเป็นรูปผลงานที่ 1: images/project-1.jpg
+   img: P+"1532094349884-543bc11b234d"+Q,
+   short:"โครงงานวิทยาศาสตร์ชนะเลิศระดับจังหวัด",
+   desc:"ทดลองสกัดน้ำมันหอมระเหยจากเปลือกส้มเพื่อทำน้ำยาล้างจานที่ย่อยสลายได้ตามธรรมชาติ",
+   points:["ระยะเวลา 6 เดือน ทดลองซ้ำ 30 ครั้ง","ผลทดสอบเทียบกับน้ำยาทั่วไปในท้องตลาด","รางวัลชนะเลิศ งานวิทยาศาสตร์จังหวัด"] },
+ { cat:"academic", tag:"วิชาการ", title:"แอปจองคิวห้องสมุด",
+   // เปลี่ยนเป็นรูปผลงานที่ 2: images/project-2.jpg
+   img: P+"1498050108023-c5249f4df085"+Q,
+   short:"เว็บแอปที่ใช้งานจริงในโรงเรียน",
+   desc:"พัฒนาระบบจองโต๊ะอ่านหนังสือด้วย Python และ Flask ลดการรอคิวช่วงสอบ",
+   points:["มีผู้ใช้งานมากกว่า 300 คน","ออกแบบฐานข้อมูลและหน้าเว็บเอง","ได้รับคำชมจากบรรณารักษ์"] },
+ { cat:"academic", tag:"วิชาการ", title:"รายงานคุณภาพน้ำในคลองชุมชน",
+   // เปลี่ยนเป็นรูปผลงานที่ 3: images/project-3.jpg
+   img: P+"1513258496099-48168024aec0"+Q,
+   short:"งานวิจัยเล็กๆ จากพื้นที่จริง",
+   desc:"เก็บตัวอย่างน้ำ 5 จุด วัดค่า pH และออกซิเจนละลาย วิเคราะห์ด้วยสเปรดชีตและกราฟ",
+   points:["เก็บข้อมูลต่อเนื่อง 3 เดือน","นำเสนอผลต่อสภาเด็กและเยาวชน"] },
+ { cat:"activity", tag:"กิจกรรม/สร้างสรรค์", title:"โครงการสอนคอมพิวเตอร์ให้น้อง",
+   // เปลี่ยนเป็นรูปผลงานที่ 4: images/project-4.jpg
+   img: P+"1559027615-cd4628902d4a"+Q,
+   short:"จิตอาสาสอนพื้นฐานคอมพิวเตอร์",
+   desc:"ร่วมกับเพื่อน 8 คน จัดกิจกรรมสอนการใช้คอมพิวเตอร์ให้นักเรียนประถมในชุมชน",
+   points:["สอน 4 ครั้ง นักเรียน 40 คน","ออกแบบใบงานและสื่อการสอนเอง"] },
+ { cat:"activity", tag:"กิจกรรม/สร้างสรรค์", title:"สื่อวิดีโอแนะแนวการเรียน",
+   // เปลี่ยนเป็นรูปผลงานที่ 5: images/project-5.jpg
+   img: P+"1517048676732-d65bc937f952"+Q,
+   short:"ทีมสร้างสรรค์ของโรงเรียน",
+   desc:"เขียนบท ถ่ายทำ และตัดต่อวิดีโอแนะนำแผนการเรียนสำหรับนักเรียนมัธยมต้น",
+   points:["รับบทผู้กำกับและตัดต่อ","เผยแพร่ในงานปฐมนิเทศของโรงเรียน"] },
+ { cat:"activity", tag:"กิจกรรม/สร้างสรรค์", title:"ค่ายผู้นำเยาวชน",
+   // เปลี่ยนเป็นรูปผลงานที่ 6: images/project-6.jpg
+   img: P+"1523240795612-9a054b0db644"+Q,
+   short:"หัวหน้าทีมค่ายอาสา 3 วัน 2 คืน",
+   desc:"วางแผนกิจกรรมและดูแลสมาชิกในทีม 12 คน ตลอดค่าย",
+   points:["ฝึกการสื่อสารและแก้ปัญหาเฉพาะหน้า","สรุปผลและรายงานต่อครูที่ปรึกษา"] }
+];
+const grid = document.getElementById("grid"), modal = document.getElementById("modal");
+function render(f) {
+  grid.innerHTML = projects.map((p,i) => ({p,i})).filter(({p}) => f==="all" || p.cat===f).map(({p,i}) => `
+    <article class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col">
+      <img src="${p.img}800" alt="${p.title}" class="aspect-video w-full object-cover">
+      <div class="p-5 flex flex-col flex-1">
+        <span class="text-xs text-sky-700">${p.tag}</span>
+        <h3 class="mt-1 font-bold">${p.title}</h3>
+        <p class="mt-1 text-sm text-slate-600 flex-1">${p.short}</p>
+        <button onclick="openModal(${i})" class="mt-4 rounded-full bg-sky-500 py-2 text-sm font-medium text-white hover:bg-sky-600">ดูรายละเอียด</button>
+      </div>
+    </article>`).join("");
+  document.querySelectorAll(".f").forEach(b => b.className = "f rounded-full px-5 py-2 text-sm font-medium " + (b.dataset.f===f ? "bg-sky-500 text-white" : "bg-white text-slate-600 hover:bg-sky-100"));
+}
+function openModal(i) {
+  const p = projects[i];
+  mImg.src = p.img + "1400"; mImg.alt = p.title;
+  mTag.textContent = p.tag; mTitle.textContent = p.title; mDesc.textContent = p.desc;
+  mPoints.innerHTML = p.points.map(t => "<li>"+t+"</li>").join("");
+  modal.classList.remove("hidden"); modal.classList.add("flex");
+}
+function closeModal() { modal.classList.add("hidden"); modal.classList.remove("flex"); }
+mClose.onclick = closeModal;
+modal.onclick = e => { if (e.target === modal) closeModal(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+document.getElementById("filters").onclick = e => { if (e.target.dataset.f) render(e.target.dataset.f); };
+render("all");
+</script>
+</body></html>

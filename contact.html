@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>body{font-family:"IBM Plex Sans Thai",sans-serif}</style><title>ติดต่อ | Student Portfolio</title></head>
+<body data-page="contact.html" class="bg-sky-50 text-slate-800">
+<div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 pt-12">
+  <h1 class="text-3xl font-bold">ติดต่อ</h1>
+  <div class="mt-8 grid gap-10 md:grid-cols-2">
+    <section>
+      <ul class="space-y-3 rounded-2xl bg-white p-6 shadow-sm">
+        <li>📧 <b>อีเมล:</b> nattakan@example.com</li>
+        <li>📞 <b>โทรศัพท์:</b> 081-234-5678</li>
+        <li>💬 <b>Line:</b> @nattakan.id</li>
+        <li>📷 <b>Instagram:</b> @nattakan.study</li>
+      </ul>
+      <div class="mt-6 grid grid-cols-2 gap-4 text-center text-sm">
+        <figure class="rounded-2xl bg-white p-4 shadow-sm"><!-- เปลี่ยนเป็น QR Code Line ของคุณ: images/qr-line.png -->
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://line.me/ti/p/~nattakan.id" alt="QR Code Line" class="aspect-square w-full object-contain"><figcaption class="mt-2">สแกนเพื่อเพิ่ม Line</figcaption></figure>
+        <figure class="rounded-2xl bg-white p-4 shadow-sm"><!-- เปลี่ยนเป็น QR Code Instagram ของคุณ: images/qr-ig.png -->
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://instagram.com/nattakan.study" alt="QR Code Instagram" class="aspect-square w-full object-contain"><figcaption class="mt-2">สแกนเพื่อติดตาม IG</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <form id="form" class="space-y-4 rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="text-xl font-bold">ส่งข้อความถึงฉัน</h2>
+        <label class="block text-sm font-medium">ชื่อ<input required name="name" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-sky-500"></label>
+        <label class="block text-sm font-medium">อีเมล<input required type="email" name="email" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-sky-500"></label>
+        <label class="block text-sm font-medium">ข้อความ<textarea required name="msg" rows="5" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-sky-500"></textarea></label>
+        <button class="w-full rounded-full bg-sky-500 py-3 font-medium text-white hover:bg-sky-600">ส่งข้อความ</button>
+        <p id="ok" class="hidden rounded-lg bg-green-100 p-3 text-sm text-green-800">ส่งข้อความแล้ว ขอบคุณที่ติดต่อมาค่ะ (เดโม: ยังไม่ได้ส่งไปที่เซิร์ฟเวอร์จริง)</p>
+      </form>
+    </section>
+  </div>
+</main>
+<div id="footer"></div>
+<script src="js/main.js"></script>
+<script>
+// เดโมเท่านั้น: หากต้องการรับข้อความจริง ให้เชื่อม Formspree หรือ EmailJS ที่นี่
+document.getElementById("form").onsubmit = e => { e.preventDefault(); e.target.reset(); document.getElementById("ok").classList.remove("hidden"); };
+</script>
+</body></html>
